@@ -13,7 +13,7 @@ import zipfile
 
 DEFAULT_MANIFEST = (
     'https://github.com/codezzzsleep/next-zenith-beforestep/releases/download/'
-    'lfs-archive-20261122/lfs-release-manifest.json'
+    'lfs-archive-20261122/lfs-release-manifest-v2.json'
 )
 
 

@@ -1,12 +1,12 @@
 # 从 Release 恢复原始资源
 
 运行资源已增加 Release 附件来源。文件格式和原字节保持不变；ZIP 内使用
-`objects/<SHA-256>` 保存原件，`lfs-release-manifest.json` 将每个对象关联到
+`objects/<SHA-256>` 保存原件，`lfs-release-manifest-v2.json` 将每个对象关联到
 原仓库路径、字节数和校验值。原实验输入、模型、阈值、任务与结果身份不变。
 
-本批来源源码为 `a0640ade000fd2e418c54361746b27f50bcb3229`，保存 8,880 个
+本批来源源码为 `a0640ade000fd2e418c54361746b27f50bcb3229`，保存 8,897 个
 唯一对象。快速开始所需的 1,147 个路径已全部从真实 ZIP 恢复并逐 SHA-256
-复核。另有 193 个对象仍待迁移，主要为完整实验 TAR、V6 影片与原始数据；
+复核。另有 176 个对象仍待迁移，主要为完整实验 TAR、V6 影片与原始数据；
 它们在清单中明确标记，不能把本批当成全部 LFS 已迁移或已释放存储。
 
 Release 地址：
@@ -51,7 +51,7 @@ python3 ops/restore_release_assets.py --core
 
 ```bash
 python3 ops/restore_release_assets.py \
-  --manifest /path/to/lfs-release-manifest.json \
+  --manifest /path/to/lfs-release-manifest-v2.json \
   --local-packages /path/to/release-zips \
   --preset quickstart
 ```

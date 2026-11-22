@@ -61,14 +61,13 @@
 
 ### 本地零密钥复现
 
-本地运行完整仿真与验证链路需要 Python 3.12、Git LFS 与 MuJoCo OpenGL 环境。按需拉取运行资源，复用已归档的真实 Lux3D 资产，无需 API 密钥、不产生新的云端生成费用：
+本地运行完整仿真与验证链路需要 Python 3.12 与 MuJoCo OpenGL 环境。运行资源从 Release 附件恢复，复用已归档的真实 Lux3D 原件，无需 API 密钥、不产生新的云端生成或 LFS 下载费用：
 
 ```bash
 # 1. 克隆仓库，按需获取运行资源
 GIT_LFS_SKIP_SMUDGE=1 git clone --depth 1 https://github.com/codezzzsleep/next-zenith-beforestep.git
 cd next-zenith-beforestep
-git lfs install --local
-git lfs pull --include="site/**,assets/runtime-*.tar.gz,assets/candidates/595*/tex_mesh.glb,evidence/reviews/beforestep_r1/lux/original_b/**,evidence/web-assets/**" --exclude=""
+python3 ops/restore_release_assets.py --preset quickstart
 
 # 2. 初始化依赖环境（安装到 .venv）
 ./setup.sh
@@ -77,7 +76,7 @@ git lfs pull --include="site/**,assets/runtime-*.tar.gz,assets/candidates/595*/t
 MUJOCO_GL=egl .venv/bin/python ops/quickstart.py --reuse-lux --serve
 ```
 
-该命令完成观测、候选核对、十二世界完整预演与独立执行，结果写入 `outputs/quickstart/`，随后在 <http://127.0.0.1:8080/> 提供作品站。[逐步复现与源码导览](docs/code-tour.md)说明输入、依赖与输出位置。
+该命令完成观测、候选核对、十二世界完整预演与独立执行，结果写入 `outputs/quickstart/`，随后在 <http://127.0.0.1:8080/> 提供作品站。[逐步复现与源码导览](docs/code-tour.md)说明输入、依赖与输出位置。 [Release 原件恢复与校验](docs/lfs-release-migration.md)说明按路径恢复、SHA-256 校验和尚未迁移的归档范围。
 
 仅启动网页试玩时，克隆并拉取 `site/**` 资源后可直接运行 `python3 -m http.server 8000 --bind 127.0.0.1`，打开 <http://127.0.0.1:8000/site/play.html>。
 

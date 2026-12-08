@@ -1,3 +1,5 @@
+> **赛后维护（2026-12-08）**：当前维护重点是 [GitHub Pages 在线作品](https://codezzzsleep.github.io/next-zenith-beforestep/)。未被网页及其文档引用的大型 LFS 归档已从当前分支移除，Git 提交历史保留；后台存储释放仍待 GitHub Support 处理。保留资源、清理清单与历史恢复限制见 [LFS 清理说明](docs/lfs-cleanup/README.md)。
+
 <div align="center">
 
 # 先见一步 · BeforeStep

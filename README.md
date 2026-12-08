@@ -1,4 +1,4 @@
-> **赛后维护（2026-12-08）**：当前维护重点是 [GitHub Pages 在线作品](https://codezzzsleep.github.io/next-zenith-beforestep/)。未被网页及其文档引用的大型 LFS 归档已从当前分支移除，Git 提交历史保留；后台存储释放仍待 GitHub Support 处理。保留资源、清理清单与历史恢复限制见 [LFS 清理说明](docs/lfs-cleanup/README.md)。
+> **赛后维护**：继续维护 [GitHub Pages 在线作品](https://codezzzsleep.github.io/next-zenith-beforestep/)。仓库已同名重建，原始 Git 历史、分支和 Tags 已恢复；仅保留网页相关 LFS 资源。旧比赛大归档已完整离线备份，详见 [清理与保留说明](docs/lfs-cleanup/README.md)。
 
 <div align="center">
 

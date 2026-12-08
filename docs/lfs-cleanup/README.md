@@ -1,35 +1,37 @@
-# 赛后 LFS 资源清理
+# 赛后资源维护
 
-维护目标是保持 [GitHub Pages](https://codezzzsleep.github.io/next-zenith-beforestep/)
-的在线展示、交互演示和已有资源入口可用。仓库与已有 Git 提交历史保留。
+目前维护 [BeforeStep 在线作品](https://codezzzsleep.github.io/next-zenith-beforestep/) 的页面、交互演示和必要下载。
 
-当前提交从主分支移除了 8,439 个不再维护的 LFS 文件入口。
-这一步**不会自动释放 GitHub 后台 LFS 存储**；后台清理需要 GitHub Support 处理。
-尚未获得清理回执，不将本文视为后台对象已经删除或账单已经下降的证明。
+## 已完成的存储清理
 
-## 保留范围
+2026-12-08 删除旧仓库并同名重建，使用校验过的备份恢复原始 Git 对象。
+新仓库 ID 为 `1488155141`。原来的 362 个提交、3 个分支和 8 个 Tags 已按原始 SHA 恢复。
+后续维护提交在这些历史提交之上追加，原历史没有改写。
 
-- Pages 发布分支为 `gh-pages`，核验提交 `8ef5ee6e5c683fe0f1b598ff7a3c52446e7f0205`。
-- 保留发布页面的 HTML、脚本、JSON、文档中出现的全部现有 LFS 路径，合计 1,579 个。
-- 同时核对网页固定引用的三个源提交，保留这些路径对应的对象版本。
-- 对象保留清单见 [keep-objects.tsv](keep-objects.tsv)：1,527 个唯一对象，1.4787 GiB。
-- 两个静态资源库 `beforestep-release-assets-01`、`beforestep-release-assets-02` 和所有 Release 附件保留。
-  网页资源映射中的 1,280 个路径均有普通 Git 静态副本，已核对文件存在性、长度与 SHA-256 寻址名称。
-  此次没有重新下载全部副本做内容摘要复核。
+清理前主分支引用 9,073 个唯一 LFS 对象，共 26.3664 GiB；重建时仅恢复保留清单中的
+1,527 个对象，共 **1,587,726,241 字节（1.4787 GiB）**，均已确认远端可下载。
+当前保留对象的清单为 [keep-objects.tsv](keep-objects.tsv)。
 
-为保住旧文档和下载入口，此清单采取保守保留方式；其中部分 LFS 对象也有普通 Git 副本，
-并非声称每个保留对象都是网页当前主流程的最小必需项。部分历史页面的静态图片仍直接访问 LFS，
-因此不能直接清空这个仓库的全部 LFS 存储。
+[purge-current-objects.tsv](purge-current-objects.tsv) 记录旧主分支识别出的 7,546 个淘汰对象，
+共 24.8877 GiB。重建后抽查其中 94 个大对象，合计 20,455,019,381 字节，全部返回不存在。
+这些数字反映文件和对象状态，并非 GitHub 计费接口读数；此前已累计的当月用量不保证立即消失。
 
-## 申请清理的范围
+## 网页和历史的保留范围
 
-[purge-current-objects.tsv](purge-current-objects.tsv) 列出当前主分支识别出的
-7,546 个可清理唯一对象，共 24.8877 GiB。
-它不包含保留清单中的任何对象。更早历史中独有的对象尚无完整服务端清单，
-需由 GitHub Support 依据保留清单进一步核对。页面未引用的完整实验归档不再承诺从 LFS 恢复。
-此前已迁移的原件可继续从 [LFS archive Release](https://github.com/codezzzsleep/next-zenith-beforestep/releases/tag/lfs-archive-20261122) 获取；
-该 Release 并不是全部历史 LFS 的完整备份。
+- Pages 仍从 `gh-pages` 根目录发布，原提交为 `8ef5ee6e5c683fe0f1b598ff7a3c52446e7f0205`。
+- 首页、月面探索实时仿真和网页静态资源继续保留。
+- `beforestep-release-assets-01`、`beforestep-release-assets-02` 两个普通 Git 静态资源库继续提供模型、图片等网页资源。
+- 主报告及网页引用的原片下载入口保留在对应 Release。
+- 每个历史提交中的源码、LFS 指针、来源信息和实验记录保持原 SHA；已淘汰 LFS 对象的文件实体不再在线保留，因此旧实验环境不保证直接检出复现。
 
-请使用 [支持申请正文](support-request.md) 联系 GitHub Support。禁止为本次清理删除重建仓库或重写已有提交。
+## 旧比赛归档
 
-核验日期：2026-12-08。清理前 main：`0488e70442b0d67ba730fb0e5d6f5ae61616b08b`。
+删除前已完整备份 8 个 Release 的 60 个附件，共 9,864,325,563 字节，每个附件均核对 GitHub 提供的 SHA-256。
+原始 Git 历史还另存独立 bundle，并实际从该 bundle 恢复后通过完整性检查。
+
+赛后在线维护范围以网页所需资源为主。旧源码与大实验归档包保留在经过校验的离线备份中，
+未全部重新上传为在线附件。原 Release 标记和说明仍可查阅；其旧大归档下载链接不属于当前在线维护承诺。
+附件名称、长度和摘要见 [backup-inventory.json](backup-inventory.json)。如需旧包，可从保管备份重新发布。
+
+此前 [LFS Release 迁移说明](../lfs-release-migration.md) 描述的是比赛阶段的归档恢复方法；
+其历史在线附件地址不能视为赛后仍完整可用。此前的支持申请草稿已经作废，本次采用删除同名重建完成清理。
